@@ -20,7 +20,7 @@ int sum_main_diagonale(int** matrix, int n) {
 int sum_second_diagonale(int** matrix, int n) {
 	int sum = 0;
 
-	for (int i = 0; i > n; i++)
+	for (int i = 0; i < n; i++)
 	{
 		sum += *(*(matrix + i) + n - 1 - i);
 	}
@@ -33,10 +33,14 @@ int sum_main_and_second_diagonales_elements(int** matrix, int n) {
 		return 0;
 	}
 
+	if (n == 1) {
+		return *(*(matrix + 0) + 0);
+	}
+
 	int result = sum_main_diagonale(matrix, n) + sum_second_diagonale(matrix, n);
-	int middle = n % 2;
+	int middle = n / 2;
 	if (n % 2 == 1) {
-		result -= *(*(matrix)+middle);
+		result -= *(*(matrix + middle) + middle);
 	}
 
 	return result;

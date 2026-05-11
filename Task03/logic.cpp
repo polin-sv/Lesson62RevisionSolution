@@ -7,27 +7,7 @@
 // чем всех остальных (отрицательных и нулевых).
 
 #include "logic.h"
-bool count_with_more_positive(int** matrix, int n, int m) {
-	int count_positive = 0;
 
-	for (int i = 0; i < n; i++)
-	{
-		int count = 0;
-
-		for (int j = 0; j < m; j++)
-		{
-			if (*(*(matrix + i) + j) > 0) {
-				count++;
-			}
-		}
-
-		if ((m - count) < count) {
-			count_positive++;
-		}
-	
-	}
-	return count_positive > (m * n - count_positive);
-}
 
 int count_rows_with_more_positive_values(int** matrix, int n, int m) {
 
